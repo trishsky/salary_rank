@@ -1,0 +1,207 @@
+<!DOCTYPE html><html><head><script src="//cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.1.1/iframeResizer.contentWindow.min.js"></script></head>
+           <body><div><!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>你的每月就業收入全港之中排第幾？</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "PingFang HK", "PingFang TC", "Noto Sans CJK HK", "Microsoft JhengHei", sans-serif;
+      background: #f6f6f4;
+      color: #1a1a1a;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    main {
+      max-width: 32rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 2rem;
+    }
+    .logo {
+      display: block;
+      width: 4.5rem;
+      height: auto;
+      margin: 0 0 1.25rem;
+    }
+    h1 {
+      margin: 0 0 1.75rem;
+      font-size: 1.75rem;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.2rem;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 1rem;
+      color: #444;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    select:focus-visible {
+      outline: 2px solid #1a1a1a;
+      outline-offset: 2px;
+    }
+    .bracket select {
+      width: 100%;
+      height: 3rem;
+      padding: 0 2.2rem 0 0.75rem;
+      border: 1px solid #1a1a1a;
+      border-radius: 0;
+      background-color: #fff;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #1a1a1a 50%),
+        linear-gradient(135deg, #1a1a1a 50%, transparent 50%);
+      background-position: calc(100% - 1.15rem) 54%, calc(100% - 0.75rem) 54%;
+      background-size: 0.4rem 0.4rem, 0.4rem 0.4rem;
+      background-repeat: no-repeat;
+      color: #1a1a1a;
+      font: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      appearance: none;
+    }
+    .bracket select:invalid { color: #666; }
+    .answer {
+      display: none;
+      margin: 1.5rem 0 0;
+      font-size: 1.85rem;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+    .answer.visible { display: block; }
+    footer {
+      margin-top: 3rem;
+      color: #666;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .keep { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="https://datanews.hk01.com/widget/ae_new_2025/logo.png" alt="01研究所">
+    <h1>你份糧<br>在全港當中排第幾？</h1>
+    <section>
+      <p class="lead">選擇每月就業收入，與全港打工仔比較</p>
+      <div class="bracket">
+        <select id="all-bracket" required aria-label="每月就業收入"></select>
+      </div>
+      <p id="all-answer" class="answer" aria-live="polite"></p>
+    </section>
+    <footer>
+      數據來源：政府統計處表210-06313A，2026年第3季。<br>
+      註：就業人士每月就業收入，不包括外籍家庭傭工。百分比取自所選收入組別以下收入水平的就業人士比較，所以寫成<span class="keep">「至少高於」</span>某百分比的就業人士。人數進位至最接近的百位數，百分比按各組人數合計計算。
+    </footer>
+  </main>
+  <script>
+    // 表210-06313A，2026年第3季，男女合計，不包括外籍家庭傭工。
+    // 統計表以千人公布（一位小數，即進位至最接近的百位數），此處換算為人數。
+    // 23 個互不重疊組距。分項合計 3,300,600 人；表內總計 3,300,500 人（四捨五入相差 100 人）。
+    // 百分比以各組人數合計為分母。
+    const BRACKETS = [
+      "3,000元以下",
+      "3,000 – 3,999元",
+      "4,000 – 4,999元",
+      "5,000 – 5,999元",
+      "6,000 – 6,999元",
+      "7,000 – 7,999元",
+      "8,000 – 8,999元",
+      "9,000 – 9,999元",
+      "10,000 – 11,999元",
+      "12,000 – 13,999元",
+      "14,000 – 15,999元",
+      "16,000 – 17,999元",
+      "18,000 – 19,999元",
+      "20,000 – 24,999元",
+      "25,000 – 29,999元",
+      "30,000 – 34,999元",
+      "35,000 – 39,999元",
+      "40,000 – 44,999元",
+      "45,000 – 49,999元",
+      "50,000 – 59,999元",
+      "60,000 – 79,999元",
+      "80,000 – 99,999元",
+      "100,000元或以上"
+    ];
+    const GROUP = {
+      phrase: "整體就業人士",
+      counts: [57100, 26700, 30200, 36600, 34800, 28700, 43100, 34900, 109500, 161800, 247300, 212800, 224900, 516800, 314900, 275000, 158500, 145500, 81200, 163300, 183100, 90000, 123900]
+    };
+
+    const allSelect = document.getElementById("all-bracket");
+    const allAnswer = document.getElementById("all-answer");
+
+    function fillSelect(select) {
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      placeholder.textContent = "選擇每月就業收入";
+      select.appendChild(placeholder);
+      BRACKETS.forEach(function (label, index) {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = label;
+        select.appendChild(option);
+      });
+    }
+
+    function totalOf(item) {
+      return item.counts.reduce(function (sum, n) { return sum + n; }, 0);
+    }
+
+    function belowIndex(item, index) {
+      let sum = 0;
+      for (let i = 0; i < index; i++) sum += item.counts[i];
+      return sum;
+    }
+
+    function percentOnly(part, total) {
+      const value = Math.floor((part / total) * 100);
+      if (value < 1) return "不足1%";
+      return Math.min(value, 99) + "%";
+    }
+
+    function wbr() {
+      return document.createElement("wbr");
+    }
+
+    function keep(text) {
+      const span = document.createElement("span");
+      span.className = "keep";
+      span.textContent = text;
+      return span;
+    }
+
+    function render(select, answer, item) {
+      answer.replaceChildren();
+      if (!item || select.value === "") {
+        answer.classList.remove("visible");
+        return;
+      }
+      const index = Number(select.value);
+      const total = totalOf(item);
+      const relation = index === 0 ? "低於" : "至少高於";
+      const part = index === 0 ? total - item.counts[0] : belowIndex(item, index);
+      answer.append("每月就業收入", wbr(), keep(relation + percentOnly(part, total)), "的", wbr(), keep(item.phrase));
+      answer.classList.add("visible");
+    }
+
+    fillSelect(allSelect);
+    allSelect.addEventListener("change", function () {
+      render(allSelect, allAnswer, GROUP);
+    });
+  </script>
+</body>
+</html></div></body></html>
