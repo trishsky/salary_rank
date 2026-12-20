@@ -7,4 +7,4 @@
 打開 `index.html` 即可使用。
 
 First published on Dec 4, 2026:  
-https://www.hk01.com/研數所/60417653/人工中位數2026-月入-3萬全港排第幾-香港12萬打工仔月薪-10萬?utm_campaign=non_native&utm_medium=referral&utm_source=01webshare
+https://www.hk01.com/研數所/60417653/人工中位數2026-月入-3萬全港排第幾-香港12萬打工仔月薪-10萬
